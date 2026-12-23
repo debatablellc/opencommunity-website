@@ -15,16 +15,19 @@ Source: `github.com/debatablellc/opencommunity-scrapers <https://github.com/deba
 
 .. toctree::
    :maxdepth: 1
-   :caption: Overview
+   :caption: Open Civic Data
 
-   guides/overview
-   guides/concepts
+   guides/why-open-civic-data
+   guides/for-governments
+   guides/video-archiving
 
 .. toctree::
    :maxdepth: 1
-   :caption: Getting Started
+   :caption: Using OpenCommunity
 
+   guides/overview
    guides/quickstart
+   guides/concepts
 
 .. toctree::
    :maxdepth: 1
