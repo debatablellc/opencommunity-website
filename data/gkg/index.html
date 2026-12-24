@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Center Governance Knowledge Graph — OpenCommunity</title>
+  <meta name="description" content="Cross-jurisdictional structured record of how communities deliberate on data center governance. 55 claims, 282 occurrences, 57 jurisdictions, 19 states. Free download: JSON and CSV.">
+  <link rel="canonical" href="https://opencommunityproject.org/data/gkg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Data Center Governance Knowledge Graph",
+    "description": "Cross-jurisdictional record of how communities deliberate on data center governance. Documents 55 governance claims across 282 source occurrences in 57 jurisdictions across 19 U.S. states. Includes verbatim quotes, speaker attribution, and direct links to primary source documents.",
+    "url": "https://opencommunityproject.org/data/gkg",
+    "version": "2026-12-24",
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "creator": {
+      "@type": "Organization",
+      "name": "OpenCommunity Project",
+      "url": "https://opencommunityproject.org"
+    },
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://opencommunityproject.org/data/gkg/claims.json",
+        "name": "Claims dataset (JSON)"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://opencommunityproject.org/data/gkg/occurrences.json",
+        "name": "Occurrences dataset with full provenance (JSON)"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://opencommunityproject.org/data/gkg/occurrences.csv",
+        "name": "Occurrences dataset (CSV)"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://opencommunityproject.org/data/gkg/jurisdictions.json",
+        "name": "Jurisdictions with governance policy data (JSON)"
+      }
+    ],
+    "keywords": [
+      "data centers", "data center governance", "local government", "zoning",
+      "moratorium", "constituent deliberation", "civic data", "open data",
+      "land use", "AI infrastructure", "community voices"
+    ],
+    "spatialCoverage": {
+      "@type": "Place",
+      "name": "United States"
+    },
+    "variableMeasured": [
+      "governance claim type", "jurisdiction lifecycle status",
+      "noise standard (dBC)", "setback distance (feet)",
+      "water cooling requirement", "speaker attribution"
+    ]
+  }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --text:      #111;
+      --text-soft: #444;
+      --text-muted:#777;
+      --border:    #d4d4d4;
+      --bg:        #fff;
+      --bg-rule:   #f4f4f4;
+      --link:      #1a4fa3;
+      --max:       740px;
+      --mono:      "SF Mono", "Fira Code", "Cascadia Code", ui-monospace, monospace;
+    }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
+      font-size: 1.0625rem;
+    }
+    a { color: var(--link); }
+    a:hover { text-decoration: none; }
+
+    header {
+      border-bottom: 2px solid var(--text);
+      padding: 1.5rem 1.5rem 1.25rem;
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .site-name {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    header nav {
+      display: flex;
+      gap: 1.25rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .85rem;
+    }
+    header nav a { color: var(--text-soft); text-decoration: none; }
+    header nav a:hover { color: var(--link); text-decoration: underline; }
+
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    .breadcrumb {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .825rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+    .breadcrumb a { color: var(--text-muted); }
+
+    h1 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -.025em;
+      margin-bottom: 1.25rem;
+    }
+    h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -.015em;
+      margin: 2.5rem 0 .75rem;
+    }
+    h3 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      margin-bottom: .4rem;
+    }
+    p { margin-bottom: 1.1rem; color: var(--text-soft); }
+    p:last-child { margin-bottom: 0; }
+    p strong { color: var(--text); font-weight: 600; }
+    .lead { font-size: 1.1rem; color: var(--text); margin-bottom: 1.25rem; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+    .stat {
+      background: var(--bg);
+      padding: 1.25rem 1rem;
+      text-align: center;
+    }
+    .stat .n {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      display: block;
+      color: var(--text);
+    }
+    .stat .label {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--text-muted);
+      display: block;
+      margin-top: .3rem;
+    }
+
+    .downloads {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 500px) { .downloads { grid-template-columns: 1fr; } }
+    .dl-item {
+      border: 1px solid var(--border);
+      padding: 1rem 1.1rem;
+      text-decoration: none;
+      display: block;
+      transition: border-color .1s;
+    }
+    .dl-item:hover { border-color: var(--link); text-decoration: none; }
+    .dl-name {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--link);
+      display: block;
+    }
+    .dl-meta {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .775rem;
+      color: var(--text-muted);
+      margin-top: .2rem;
+      display: block;
+    }
+
+    .domain-list {
+      list-style: none;
+      margin: .75rem 0 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+    .domain-list li {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .775rem;
+      background: var(--bg-rule);
+      padding: .2rem .6rem;
+      border-radius: 1rem;
+      color: var(--text-soft);
+    }
+
+    .example-claim {
+      background: var(--bg-rule);
+      border-left: 3px solid var(--border);
+      padding: 1rem 1.25rem;
+      margin: .75rem 0;
+    }
+    .example-claim .claim-text {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .example-claim .claim-meta {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .775rem;
+      color: var(--text-muted);
+      margin-top: .3rem;
+    }
+
+    .voice-quote {
+      border-left: 3px solid var(--text);
+      padding: .75rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .voice-quote blockquote {
+      font-style: italic;
+      color: var(--text-soft);
+      margin-bottom: .4rem;
+    }
+    .voice-quote cite {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .8rem;
+      color: var(--text-muted);
+      font-style: normal;
+    }
+
+    .states-list {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .875rem;
+      color: var(--text-soft);
+      line-height: 1.8;
+    }
+
+    pre, code {
+      font-family: var(--mono);
+      font-size: .85rem;
+    }
+    code {
+      background: #f0f0f0;
+      padding: .1em .35em;
+      border-radius: .2em;
+      color: var(--text);
+    }
+    pre {
+      background: #1a1a1a;
+      color: #d4d4d4;
+      padding: 1.25rem 1.5rem;
+      border-radius: .3rem;
+      overflow-x: auto;
+      line-height: 1.6;
+      margin: 1.25rem 0;
+    }
+    pre code { background: none; padding: 0; color: inherit; font-size: .825rem; }
+
+    section {
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.5rem;
+      max-width: var(--max);
+      margin: 0 auto;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .825rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+    footer a { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="site-name">OpenCommunity</a>
+  <nav>
+    <a href="/#for-governments">For governments</a>
+    <a href="/#for-developers">For developers</a>
+    <a href="/#data">Data</a>
+    <a href="/docs/">Docs</a>
+    <a href="https://github.com/debatablellc/opencommunity-scrapers">GitHub</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="breadcrumb">
+    <a href="/">OpenCommunity</a> → <a href="/#data">Data</a> → Data Center Governance Knowledge Graph
+  </div>
+
+  <h1>Data Center Governance Knowledge Graph</h1>
+
+  <p class="lead">A cross-jurisdictional structured record of how communities deliberate on data center governance — the claims they make, who makes them, in what meetings, and what primary sources document them.</p>
+
+  <p>The dataset is updated continuously as new jurisdictions deliberate. Every claim maps to verbatim quotes from public meetings and ordinance texts, with direct links to the original government documents. This is the constituent deliberation layer of the open civic data stack — structured for research, analysis, and the development of governance frameworks.</p>
+
+  <div class="stats">
+    <div class="stat"><span class="n">55</span><span class="label">Claim types</span></div>
+    <div class="stat"><span class="n">282</span><span class="label">Occurrences</span></div>
+    <div class="stat"><span class="n">57</span><span class="label">Jurisdictions</span></div>
+    <div class="stat"><span class="n">19</span><span class="label">States</span></div>
+    <div class="stat"><span class="n">188</span><span class="label">Attributed voices</span></div>
+  </div>
+
+  <h2>Download</h2>
+  <p>All files are updated when new jurisdictions are added. License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cite as: <em>OpenCommunity Project, Data Center Governance Knowledge Graph, opencommunityproject.org/data/gkg</em>.</p>
+
+  <div class="downloads">
+    <a href="claims.json" class="dl-item">
+      <span class="dl-name">claims.json</span>
+      <span class="dl-meta">55 canonical claim nodes · JSON · 28 KB</span>
+    </a>
+    <a href="occurrences.json" class="dl-item">
+      <span class="dl-name">occurrences.json</span>
+      <span class="dl-meta">282 occurrences with full provenance · JSON · 390 KB</span>
+    </a>
+    <a href="jurisdictions.json" class="dl-item">
+      <span class="dl-name">jurisdictions.json</span>
+      <span class="dl-meta">57 jurisdictions with policy data · JSON · 42 KB</span>
+    </a>
+    <a href="occurrences.csv" class="dl-item">
+      <span class="dl-name">occurrences.csv</span>
+      <span class="dl-meta">Occurrences spreadsheet · CSV · 272 KB</span>
+    </a>
+    <a href="claims.csv" class="dl-item">
+      <span class="dl-name">claims.csv</span>
+      <span class="dl-meta">Claims spreadsheet · CSV · 19 KB</span>
+    </a>
+    <a href="jurisdictions.csv" class="dl-item">
+      <span class="dl-name">jurisdictions.csv</span>
+      <span class="dl-meta">Jurisdictions spreadsheet · CSV · 25 KB</span>
+    </a>
+  </div>
+
+  <section>
+    <h2>What's in the dataset</h2>
+
+    <p>The data model has three layers:</p>
+
+    <p><strong>Claims</strong> are canonical governance statements — the repeating argument patterns that appear across jurisdictions regardless of local context. Each claim has a domain (noise, water-use, power-grid, zoning, governance-process, economic, community-character) and a stance direction (supports, opposes, neutral).</p>
+
+    <p><strong>Occurrences</strong> connect a claim to a specific source: a jurisdiction, a meeting date, a source document URL, verbatim text, and where attributable, the name and role of the speaker. The same claim appearing in 40 different jurisdictions produces 40 occurrences, each with its own primary source link.</p>
+
+    <p><strong>Jurisdictions</strong> record the governance outcome: lifecycle status (monitoring, moratorium-draft, moratorium-active, ordinance-adopted, etc.), decision mechanism, and where available, specific numeric standards (setback distance in feet, noise limit in dBC, cooling requirements).</p>
+
+    <h3>Claim domains covered</h3>
+    <ul class="domain-list">
+      <li>noise</li>
+      <li>water-use</li>
+      <li>power-grid</li>
+      <li>zoning</li>
+      <li>governance-process</li>
+      <li>economic</li>
+      <li>community-character</li>
+    </ul>
+
+    <h3>Sample claims</h3>
+
+    <div class="example-claim">
+      <span class="claim-text">Noise from data center cooling equipment affects nearby residents</span>
+      <span class="claim-meta">domain: noise · stance: opposes · 23 occurrences in 19 jurisdictions</span>
+    </div>
+    <div class="example-claim">
+      <span class="claim-text">Data centers require decommissioning liability guarantees</span>
+      <span class="claim-meta">domain: governance-process · stance: neutral · 54 occurrences in 8 jurisdictions</span>
+    </div>
+    <div class="example-claim">
+      <span class="claim-text">Data centers increase strain on local power grid infrastructure</span>
+      <span class="claim-meta">domain: power-grid · stance: opposes · 10 occurrences in 8 jurisdictions</span>
+    </div>
+    <div class="example-claim">
+      <span class="claim-text">State governor pauses data center tax exemption approvals pending legislative framework review</span>
+      <span class="claim-meta">domain: governance-process · 2 occurrences · State of Ohio (Gov. DeWine, Gov.-elect Acton)</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sample voices</h2>
+
+    <p>The 188 attributed occurrences include verbatim quotes from residents, planning officials, township trustees, and state-level decision-makers. Two examples:</p>
+
+    <div class="voice-quote">
+      <blockquote>"They shouldn't be adding any noise to the neighbors. None. Zero."</blockquote>
+      <cite>Todd Peetz, Director, Portage County Regional Planning Commission — Shalersville Township, OH, Aug 26, 2026</cite>
+    </div>
+
+    <div class="voice-quote">
+      <blockquote>"Need to bring their own generation. BYOG."</blockquote>
+      <cite>Trustee Wezlynn Davis, Jerome Township (Union County, OH) — articulating the position that data centers must supply their own power infrastructure, Sep 9, 2025</cite>
+    </div>
+
+    <p>Every attributed occurrence links to the primary source document at the specific location (page, timestamp, or agenda item) where the statement appears.</p>
+  </section>
+
+  <section>
+    <h2>Geographic coverage</h2>
+
+    <p class="states-list"><strong>19 states:</strong> California · Florida · Georgia · Indiana · Kansas · Kentucky · Maine · Massachusetts · Michigan · Missouri · Nevada · New Jersey · New York · North Carolina · Ohio · Oklahoma · Tennessee · Virginia · Wisconsin</p>
+
+    <p>Coverage is concentrated where community deliberation has been documented in publicly accessible meeting records. Priority jurisdictions for expansion: Colorado, Arizona, Texas, and additional Ohio municipalities.</p>
+  </section>
+
+  <section>
+    <h2>How to use this data</h2>
+
+    <h3>Researchers</h3>
+    <p>The <code>occurrences.csv</code> file is a flat export suitable for analysis in R, Python, or any spreadsheet tool. Each row is one claim occurrence with jurisdiction, source, speaker, and original text. The <code>jurisdictions.csv</code> file has the governance outcome and numeric standards for spatial analysis.</p>
+
+    <pre><code>import pandas as pd
+
+occ = pd.read_csv('occurrences.csv')
+
+# Claims with the most cross-jurisdictional occurrence
+occ.groupby('claim_id')['jurisdiction_slug'].nunique().sort_values(ascending=False)
+
+# Attributed voices by state (infer state from jurisdiction_slug suffix)
+occ[occ['speaker_name'].notna()].groupby(
+    occ['jurisdiction_slug'].str.split('-').str[-1]
+)['speaker_name'].count()</code></pre>
+
+    <h3>Civic technologists</h3>
+    <p>The JSON files are structured for direct API consumption. <code>index.json</code> provides a dataset summary. Each occurrence in <code>occurrences.json</code> includes <code>source_url</code> (the primary source document) and <code>location_anchor</code> (deep link to the specific page or timestamp) where available.</p>
+
+    <h3>Journalists and policy analysts</h3>
+    <p>Use the claims with the highest <code>occurrence_count</code> to identify governance patterns that have appeared across the most jurisdictions. Use the <code>jurisdictions.json</code> file filtered by <code>lifecycle_status = "ordinance-adopted"</code> to build a map of enacted regulations and compare their numeric standards.</p>
+
+    <h3>Citation</h3>
+    <p>OpenCommunity Project. (2026). <em>Data Center Governance Knowledge Graph</em> [Dataset]. <a href="https://opencommunityproject.org/data/gkg">https://opencommunityproject.org/data/gkg</a>. License: CC BY 4.0.</p>
+  </section>
+
+  <section>
+    <h2>Contributing</h2>
+
+    <p>The GKG grows through two channels: automated monitoring of public news feeds for new jurisdiction actions, and manual intake from researchers who identify source documents. If you have a jurisdiction, meeting record, or ordinance text that isn't in the dataset, write to <a href="mailto:trent@mercature.net">trent@mercature.net</a>.</p>
+
+    <p>The intake pipeline is open source in the <a href="https://github.com/debatablellc/opencommunity-scrapers">opencommunity-scrapers</a> repository. The <code>tools/gkg_news_monitor.py</code> script monitors Google News RSS feeds for new jurisdiction actions and writes candidates to a queue for review.</p>
+  </section>
+
+</main>
+
+<footer>
+  <span>OpenCommunity — open civic data infrastructure</span>
+  <span>Code: <a href="https://opensource.org/licenses/MIT">MIT</a> · Data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="/docs/">Documentation</a> · <a href="https://github.com/debatablellc/opencommunity-scrapers">GitHub</a> · <a href="mailto:trent@mercature.net">trent@mercature.net</a></span>
+</footer>
+
+</body>
+</html>

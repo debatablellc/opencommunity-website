@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-24T18:59:08.700636Z",
+  "files": [
+    "claims.csv",
+    "claims.json",
+    "index.json",
+    "jurisdictions.csv",
+    "jurisdictions.json",
+    "occurrences.csv",
+    "occurrences.json",
+    "schema.jsonld"
+  ],
+  "counts": {
+    "claims": 55,
+    "occurrences": 282,
+    "jurisdictions": 52,
+    "states": 19,
+    "attributed_voices": 188
+  }
+}

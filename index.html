@@ -420,6 +420,19 @@ python -m tools.export --segment-dir output/mi \
     <p>The OpenCommunity record is designed to be a retrieval layer, not a summary layer. Source URLs point directly to the government-published document. Where statements are attributed to named speakers, the attribution includes the page of the document where it appears. The goal is that any claim traceable to OpenCommunity data can be independently verified against the official record.</p>
 
     <div class="subsection">
+      <h3><a href="/data/gkg/">Data Center Governance Knowledge Graph</a></h3>
+      <p>The first structured dataset built from OpenCommunity's constituent deliberation records. The GKG maps the repeating argument patterns that appear across local government deliberations on data center governance — the claims communities make, who makes them, in what meetings, and what primary source documents support them.</p>
+      <div class="numbers">
+        <div class="number-item"><span class="n">55</span><span class="label">Claim types</span></div>
+        <div class="number-item"><span class="n">282</span><span class="label">Occurrences</span></div>
+        <div class="number-item"><span class="n">57</span><span class="label">Jurisdictions</span></div>
+        <div class="number-item"><span class="n">19</span><span class="label">States</span></div>
+        <div class="number-item"><span class="n">188</span><span class="label">Attributed voices</span></div>
+      </div>
+      <p><a href="/data/gkg/">Download (JSON + CSV)</a> · License: CC BY 4.0 · Updated continuously</p>
+    </div>
+
+    <div class="subsection">
       <h3>Downstream use</h3>
       <p>OpenCommunity data is the acquisition layer for <a href="https://debatable.world">Debatable</a>, a civic intelligence platform that builds district briefings, constituent voice research, and policy intelligence from the same structured record. The <a href="https://github.com/debatablellc/opencommunity-scrapers">scraper repository</a> and the intelligence layer are developed separately — the scrapers have no dependency on Debatable's infrastructure.</p>
       <p>Researchers, journalists, and civic technology developers can use the data independently. If you're building on OpenCommunity data, we'd like to know — write to <a href="mailto:trent@mercature.net">trent@mercature.net</a>.</p>

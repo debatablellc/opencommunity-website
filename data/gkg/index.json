@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-12-24T18:59:08.700636Z",
+  "source": "OpenCommunity Project — Governance Knowledge Graph",
+  "topic": "data-center-governance",
+  "counts": {
+    "claims": 55,
+    "occurrences": 282,
+    "jurisdictions": 52,
+    "states": 19,
+    "attributed_voices": 188
+  },
+  "states": [
+    "ca",
+    "fl",
+    "ga",
+    "in",
+    "ks",
+    "ky",
+    "ma",
+    "me",
+    "mi",
+    "mo",
+    "nc",
+    "nj",
+    "nv",
+    "ny",
+    "oh",
+    "ok",
+    "tn",
+    "va",
+    "wi"
+  ],
+  "domains": {
+    "community-character": 47,
+    "economic-development": 4,
+    "governance-process": 135,
+    "jobs": 7,
+    "noise": 29,
+    "power-grid": 12,
+    "tax-revenue": 3,
+    "water-use": 17,
+    "zoning": 28
+  },
+  "lifecycle_counts": {
+    "ordinance-adopted": 17,
+    "moratorium-extended": 4,
+    "application-pending": 4,
+    "moratorium": 17,
+    "ordinance-draft": 2,
+    "no-action": 4,
+    "application-denied": 2,
+    "application-approved": 2
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "publisher": "OpenCommunity Project",
+  "publisher_url": "https://opencommunityproject.org"
+}
