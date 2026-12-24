@@ -420,22 +420,20 @@ python -m tools.export --segment-dir output/mi \
     <p>The OpenCommunity record is designed to be a retrieval layer, not a summary layer. Source URLs point directly to the government-published document. Where statements are attributed to named speakers, the attribution includes the page of the document where it appears. The goal is that any claim traceable to OpenCommunity data can be independently verified against the official record.</p>
 
     <div class="subsection">
-      <h3><a href="/data/gkg/">Data Center Governance Knowledge Graph</a></h3>
-      <p>The first structured dataset built from OpenCommunity's constituent deliberation records. The GKG maps the repeating argument patterns that appear across local government deliberations on data center governance — the claims communities make, who makes them, in what meetings, and what primary source documents support them.</p>
-      <div class="numbers">
-        <div class="number-item"><span class="n">55</span><span class="label">Claim types</span></div>
-        <div class="number-item"><span class="n">282</span><span class="label">Occurrences</span></div>
-        <div class="number-item"><span class="n">57</span><span class="label">Jurisdictions</span></div>
-        <div class="number-item"><span class="n">19</span><span class="label">States</span></div>
-        <div class="number-item"><span class="n">188</span><span class="label">Attributed voices</span></div>
-      </div>
-      <p><a href="/data/gkg/">Download (JSON + CSV)</a> · License: CC BY 4.0 · Updated continuously</p>
+      <h3>Structured intelligence built on this data</h3>
+      <p>OpenCommunity's meeting records are the acquisition layer for <a href="https://debatable.world">Debatable</a>, a civic intelligence platform that extracts structured governance claims, constituent voices, and policy intelligence from the same record. Debatable exposes this layer as open APIs for researchers, civic technologists, and policy analysts.</p>
+      <ul class="plain">
+        <li><strong><a href="https://debatable.world/api/">Fact Check API</a></strong> — query whether a governance claim has been documented across jurisdictions, with primary source links</li>
+        <li><strong><a href="https://debatable.world/api/">Claim Graph API</a></strong> — structured access to the Data Center Governance Knowledge Graph: 55 claim types, 282 occurrences, 57 jurisdictions, 19 states</li>
+        <li><strong><a href="https://debatable.world/api/">Form API</a></strong> — submit new topics, claim corrections, and voice records for review</li>
+      </ul>
+      <p>API documentation with request/response schemas: <a href="https://debatable.world/api/">debatable.world/api/</a></p>
     </div>
 
     <div class="subsection">
-      <h3>Downstream use</h3>
-      <p>OpenCommunity data is the acquisition layer for <a href="https://debatable.world">Debatable</a>, a civic intelligence platform that builds district briefings, constituent voice research, and policy intelligence from the same structured record. The <a href="https://github.com/debatablellc/opencommunity-scrapers">scraper repository</a> and the intelligence layer are developed separately — the scrapers have no dependency on Debatable's infrastructure.</p>
-      <p>Researchers, journalists, and civic technology developers can use the data independently. If you're building on OpenCommunity data, we'd like to know — write to <a href="mailto:trent@mercature.net">trent@mercature.net</a>.</p>
+      <h3>Using the raw data directly</h3>
+      <p>Researchers building directly on the meeting record — without the Debatable intelligence layer — can work with the scraped output directly. The <a href="/docs/">documentation</a> covers the <code>MeetingAsset</code> schema, the DuckDB export format, and integration patterns for each platform connector.</p>
+      <p>If you're building on OpenCommunity data, write to <a href="mailto:trent@mercature.net">trent@mercature.net</a> — we maintain a list of active research and civic tech uses.</p>
     </div>
   </section>
 
